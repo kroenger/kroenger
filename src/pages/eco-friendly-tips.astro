@@ -71,16 +71,18 @@ const title = numberOfTips();
   }
 
   .wrapper {
-    margin-inline: 17rem;
-    margin-top: 5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 5rem 1rem 0;
     text-align: center;
   }
 
   .tipsContainer {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
-    gap: 4rem;
-    margin: 5rem 0%;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    justify-items: center;
+    gap: 4rem 2.5rem;
+    margin: 5rem 0;
   }
 
   #back-to-top-btn {
@@ -94,15 +96,13 @@ const title = numberOfTips();
     outline: none;
   }
 
-  @media only screen and (max-width: 600px) {
+  /* Below md the nav is a bottom bar, so keep the button above it */
+  @media only screen and (max-width: 767.98px) {
     .wrapper {
-      margin-inline: 0;
-      margin-top: 0;
-      margin-bottom: 6rem;
+      padding-top: 1rem;
     }
     .tipsContainer {
-      margin-inline: 15%;
-      margin-bottom: 5rem;
+      margin-block: 3rem;
     }
     #back-to-top-btn {
       bottom: 5.2rem;

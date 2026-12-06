@@ -55,7 +55,8 @@ const imageSrc = `/tips/${id}.webp`;
 <style>
   .tipsCard {
     display: grid;
-    width: 25rem;
+    width: 100%;
+    max-width: 25rem;
     box-shadow:
       0 10px 15px -3px hsl(148, 41%, 29%),
       0 4px 6px -2px hsl(147, 41%, 29%);
@@ -67,9 +68,9 @@ const imageSrc = `/tips/${id}.webp`;
   .image {
     margin-bottom: 1rem;
   }
-  .image > img {
-    width: 25rem;
-    height: 25rem;
+  .image img {
+    width: 100%;
+    height: auto;
   }
   .tipNumber {
     font-size: 1.25rem;
@@ -90,46 +91,5 @@ const imageSrc = `/tips/${id}.webp`;
     margin: 0.2rem;
     font-weight: 600;
     color: #285f40;
-  }
-
-  @media only screen and (max-width: 600px) {
-    .tipsCard {
-      display: grid;
-      width: 15.6rem;
-      box-shadow:
-        0 10px 15px -3px hsl(148, 41%, 29%),
-        0 4px 6px -2px hsl(147, 41%, 29%);
-    }
-    .tipsCard > article > :nth-child(n):not(.image) {
-      padding-inline: 1rem;
-      text-align: left;
-    }
-    .image {
-      margin-bottom: 1rem;
-    }
-    .image > img {
-      width: 15.6rem;
-      height: 15.6rem;
-    }
-    .tipNumber {
-      font-size: 1.25rem;
-      font-weight: bold;
-      margin-bottom: 0.5rem;
-    }
-    .tip {
-      margin-bottom: 1.5rem;
-    }
-    .hashtags {
-      margin-bottom: 1rem;
-    }
-    .hashtag {
-      display: inline-block;
-      background-color: #edf2f7;
-      border-radius: 1rem;
-      padding: 5%;
-      font-weight: 600;
-      color: #285f40;
-      font-size: 0.6rem;
-    }
   }
 </style>

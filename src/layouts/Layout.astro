@@ -85,7 +85,7 @@ var formattedDateTime = formattedDate + " " + formattedTime;
   <body>
     {
       !isHome ? (
-        <nav class="navbar w-screen fixed bg-primary transition-width duration-600 ease-in-out bottom-0 md:bottom-auto md:top-0 md:h-screen md:w-24 md:hover:w-56">
+        <nav class="navbar w-screen fixed z-30 bg-primary transition-width duration-600 ease-in-out bottom-0 md:bottom-auto md:top-0 md:h-screen md:w-24 lg:hover:w-56">
           <ul class="list-none flex flex-row md:flex-col items-center text-green-500">
             <li class="logo hidden md:block">
               <a href="/" class="nav-link" aria-label="home">
@@ -216,7 +216,8 @@ var formattedDateTime = formattedDate + " " + formattedTime;
         </nav>
       ) : null
     }
-    <main>
+    <!-- Room for the nav: a 5rem bar at the bottom on phones, a 6rem sidebar from md up -->
+    <main class:list={[{ "pb-20 md:pb-0 md:pl-24": !isHome }]}>
       <slot />
     </main>
 
@@ -328,7 +329,7 @@ var formattedDateTime = formattedDate + " " + formattedTime;
       }
 
       /* Small screens */
-      @media only screen and (max-width: 1024px) {
+      @media only screen and (max-width: 1023.98px) {
         .navbar-nav {
           flex-direction: row;
         }
