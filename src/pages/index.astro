@@ -1,7 +1,14 @@
 ---
 import Social from "../components/Social.astro";
 import Layout from "../layouts/Layout.astro";
-import { MobileMenu } from "../components/MobileMenu.jsx";
+
+const links = [
+  { href: "/about", label: "About" },
+  { href: "/eco-friendly-tips", label: "Eco-friendly Tips" },
+  { href: "/calendar", label: "Calendar" },
+  { href: "/wildlife-biology-careers-and-oppurtunities", label: "Wildlife Biology" },
+  { href: "https://www.typinks.com/category/kroenger", label: "Blog" },
+];
 ---
 
 <Layout
@@ -9,85 +16,113 @@ import { MobileMenu } from "../components/MobileMenu.jsx";
   description="Kroenger is an environment related content creator"
   isHome={true}
 >
-  <div class="wrapper h-screen">
-    <div class="indexNavBar-s z-20 w-full flex absolute justify-between px-4">
-      <div>
-        <img
-          src="kroenger_logo_transparent.png"
-          alt="kroenger"
-          class="w-auto h-12 md:h-20 mt-2"
-        />
-      </div>
-      <div
-        class="menuList
-      text-md sm:text-md md:text-lg lg:text-lg xl:text-xl
-      gap-x-4 sm:gap-x-6 md:gap-x-8"
+  <header class="absolute inset-x-0 top-0 z-20 flex justify-between px-4">
+    <img
+      src="/kroenger_logo_transparent.png"
+      alt="kroenger"
+      width="300"
+      height="118"
+      class="w-auto h-12 md:h-20 mt-2"
+    />
+    <nav aria-label="Main" class="menuList text-base md:text-lg xl:text-xl">
+      <ul class="hidden lg:flex gap-x-8">
+        {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+      <button
+        type="button"
+        class="menuButton lg:hidden"
+        aria-label="Open menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        data-menu-open
       >
-        <MobileMenu client:visible />
-        <a href="about" aria-label="about"><div>About</div></a>
-        <a href="eco-friendly-tips" aria-label="eco-friendly-tips"
-          ><div>Eco-friendly Tips</div></a
-        >
-        <a href="calendar" aria-label="calendar"><div>Calendar</div></a>
-        <a
-          href="wildlife-biology-careers-and-oppurtunities"
-          aria-label="wildlife"><div>Wildlife Biology</div></a
-        >
-        <a
-          href="https://www.typinks.com/category/kroenger"
-          aria-label="blog"
-          ><div>Blog</div>
-        </a>
-      </div>
-    </div>
-    <div
-      class="absolute w-screen h-screen z-10 flex justify-center items-center flex-col text-white bg-[#011627ad] text-center
-    gap-y-12 md:gap-y-12"
-    >
-      <h1 class="text-xl font-semibold
-      md:text-xl md:font-bold">
+        <svg viewBox="0 0 384.97 384.97" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            d="M12.03 84.212h360.909c6.641 0 12.03-5.39 12.03-12.03 0-6.641-5.39-12.03-12.03-12.03H12.03C5.39 60.152 0 65.541 0 72.182c0 6.641 5.39 12.03 12.03 12.03zM372.939 180.455H12.03c-6.641 0-12.03 5.39-12.03 12.03s5.39 12.03 12.03 12.03h360.909c6.641 0 12.03-5.39 12.03-12.03s-5.389-12.03-12.03-12.03zM372.939 300.758H12.03c-6.641 0-12.03 5.39-12.03 12.03 0 6.641 5.39 12.03 12.03 12.03h360.909c6.641 0 12.03-5.39 12.03-12.03 0-6.641-5.389-12.03-12.03-12.03z"
+          ></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <dialog id="mobile-menu" class="mobileMenu" aria-label="Menu">
+    <button type="button" class="menuClose" aria-label="Close menu" data-menu-close>
+      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon
+          points="427.314 107.313 404.686 84.687 256 233.373 107.314 84.687 84.686 107.313 233.373 256 84.686 404.687 107.314 427.313 256 278.627 404.686 427.313 427.314 404.687 278.627 256 427.314 107.313"
+        ></polygon>
+      </svg>
+    </button>
+    <ul>
+      {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </dialog>
+
+  <section class="hero relative flex items-center justify-center text-white text-center">
+    <picture>
+      <source media="(min-width: 640px)" srcset="/home-1.jpeg" width="2560" height="1491" />
+      <img
+        src="/home-mobile-1.jpeg"
+        alt=""
+        width="1920"
+        height="2560"
+        fetchpriority="high"
+        class="heroBg absolute inset-0 w-full h-full"
+      />
+    </picture>
+    <div class="absolute inset-0 bg-[#011627ad]"></div>
+    <div class="relative flex flex-col items-center gap-y-12 px-4 py-24">
+      <h1 class="text-xl font-semibold md:text-xl md:font-bold">
         Sustainable Things are Rare
       </h1>
       <p class="text-5xl md:text-5xl font-bold">SCAVENGE TO SURVIVE</p>
-      <a href="#about" aria-label="learn more">
-        <button
-          class="text-secondary bg-primary hover:bg-secondary hover:text-primary font-bold p-4 rounded-2xl text-xl"
-          >Learn More!</button
-        >
-      </a>
+      <a
+        href="#about"
+        class="text-secondary bg-primary hover:bg-secondary hover:text-primary font-bold p-4 rounded-2xl text-xl"
+        >Learn More!</a
+      >
     </div>
-    <div class="home-1 h-screen w-screen aspect-square"></div>
+  </section>
+
+  <section
+    id="about"
+    class="screenSection bg-white text-center px-6 sm:px-[20%] py-[5%] flex flex-col gap-y-4 sm:gap-y-6 md:gap-y-8 lg:gap-y-10 text-base sm:text-lg md:text-xl lg:text-2xl"
+  >
+    <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl">About us</h2>
+    <p class="font-extrabold">
+      The planet is no more living, but is surviving tough challenges.
+    </p>
+    <p>
+      Climate change, Booming population, Degrading ecosystems, etc. are some
+      of the devastating situations we are going through. Adverse climatic
+      conditions, lack of natural resources and reduce in ecosystem services
+      had put the life of all living beings at stake. In the global level, UN
+      and other governmental and non-governmental organizations are on the
+      path to uphold the need of a paradigm shift in the economy to mitigate
+      the future adverse conditions. It is high time that we shift from a
+      profit driven economy to a sustainable one.
+    </p>
+    <p>
+      Kroenger is a not-for-profit organization formed to promote recycling
+      and reusing to ensure sustainable development and responsible
+      consumption. Our aim is to create an alert community that strives for a
+      Sustainable and Eco friendly future.
+    </p>
+  </section>
+
+  <section class="relative text-white text-center font-semibold text-lg md:text-xl lg:text-2xl">
+    <img
+      src="/home-2.jpeg"
+      alt=""
+      width="2560"
+      height="1920"
+      loading="lazy"
+      decoding="async"
+      class="basicsBg absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-[#011627A6]"></div>
     <div
-      class="relative text-center px-[20%] py-[5%] z-2 bg-white h-screen flex flex-col gap-y-4 sm:gap-y-6 md:gap-y-8 lg:gap-y-10
-    text-md sm:text-lg md:text-xl lg:text-2xl"
-      id="about"
-    >
-      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl">About us</h2>
-      <p class="font-extrabold">
-        The planet is no more living, but is surviving tough challenges.
-      </p>
-      <p>
-        Climate change, Booming population, Degrading ecosystems, etc. are some
-        of the devastating situations we are going through. Adverse climatic
-        conditions, lack of natural resources and reduce in ecosystem services
-        had put the life of all living beings at stake. In the global level, UN
-        and other governmental and non-governmental organizations are on the
-        path to uphold the need of a paradigm shift in the economy to mitigate
-        the future adverse conditions. It is high time that we shift from a
-        profit driven economy to a sustainable one.
-      </p>
-      <p>
-        Kroenger is a not-for-profit organization formed to promote recycling
-        and reusing to ensure sustainable development and responsible
-        consumption. Our aim is to create an alert community that strives for a
-        Sustainable and Eco friendly future.
-      </p>
-    </div>
-    <div
-      class="absolute flex flex-col lg:flex-row items-center justify-around z-5 text-white text-center bg-[#011627A6] h-screen w-full
-    font-semibold
-    text-lg md:text-xl lg:text-2xl
-    gap-x-16 p-8"
+      class="screenSection relative flex flex-col lg:flex-row items-center justify-around gap-x-16 gap-y-12 p-8"
     >
       <div class="flex flex-col gap-y-4">
         <div class="text-gray-400">
@@ -114,161 +149,144 @@ import { MobileMenu } from "../components/MobileMenu.jsx";
         benchmark, you yourself can change the world!
       </div>
     </div>
-    <div class="home-2 h-screen w-full"></div>
-    <div class="relative text-center min-h-[25vh] z-2 bg-white">
-      <Social />
-    </div>
-  </div>
+  </section>
+
+  <section class="text-center min-h-[25vh] bg-white">
+    <Social />
+  </section>
 </Layout>
 
+<script>
+  // Native <dialog>: Escape-to-close, focus handling and the inert page behind come for free
+  const menu = document.getElementById("mobile-menu") as HTMLDialogElement | null;
+  const openButton = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  const closeButton = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+
+  if (menu && openButton) {
+    openButton.addEventListener("click", () => {
+      menu.showModal();
+      openButton.setAttribute("aria-expanded", "true");
+    });
+    menu.addEventListener("close", () => openButton.setAttribute("aria-expanded", "false"));
+    closeButton?.addEventListener("click", () => menu.close());
+  }
+</script>
+
 <style>
-  :root {
-    --astro-gradient: linear-gradient(0deg, #4f39fa, #da62c4);
+  /* Full-height sections that still grow when their content is taller than the screen */
+  .hero,
+  .screenSection {
+    min-height: 100vh;
+    min-height: 100svh;
   }
 
-  main {
-    max-width: 60ch;
+  /* Phones: the portrait photo at natural size from the top-left, as before.
+     From 640px: the landscape photo, scaled to cover without stretching. */
+  .heroBg {
+    object-fit: none;
+    object-position: 0 0;
   }
 
-  .indexNavBar {
-    width: 95%;
-    height: 2vh;
-    position: absolute;
-    display: flex;
-    justify-content: space-between;
-    padding: 1rem 3rem 3rem 3rem;
+  .basicsBg {
+    object-position: 25% 35%;
   }
 
-  .indexNavBar > div {
-    width: 60%;
-  }
+  @media (min-width: 640px) {
+    .heroBg {
+      object-fit: cover;
+      object-position: center top;
+    }
 
-  .indexNavBar > div > img {
-    width: 13rem;
+    .basicsBg {
+      object-position: 25% 45%;
+    }
   }
 
   .menuList {
-    cursor: pointer;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
     margin-top: 2.1rem;
   }
 
-  .menuList > a {
-    text-decoration: none;
+  .menuList a {
+    display: inline-block;
     color: white;
+    text-decoration: none;
   }
 
-  .menuList > a > div:hover {
+  .menuList a:hover {
     transform: scale(1.2);
     color: var(--bg-primary);
   }
 
-  .learnMoreButtonHome:hover {
-    background-color: var(--bg-secondary);
+  /* No `display` here: scoped styles outrank Tailwind, and lg:hidden must win */
+  .menuButton {
+    width: 2rem;
+    margin-top: -1rem;
+    cursor: pointer;
+    fill: white;
+  }
+
+  @media (min-width: 768px) {
+    .menuButton {
+      margin-top: 0;
+    }
+  }
+
+  .mobileMenu {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 4.5rem 1.6rem 1.3rem;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+  }
+
+  .mobileMenu[open] {
+    animation: menuFade 0.3s ease-out both;
+  }
+
+  .mobileMenu::backdrop {
+    background: transparent;
+  }
+
+  .mobileMenu li {
+    font-size: 1.6rem;
+    list-style-type: none;
+    margin-block: 0.9rem;
+  }
+
+  .mobileMenu a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .mobileMenu a:hover {
     color: var(--bg-primary);
   }
 
-  .wrapper {
-    perspective: 10px;
-    transform-style: preserve-3d;
-    overflow-x: hidden;
-    overflow-y: auto;
+  .menuClose {
+    position: absolute;
+    top: 1.1rem;
+    right: 1rem;
+    width: 2rem;
+    cursor: pointer;
+    fill: white;
   }
 
-  .infoList {
-    display: flex;
-    flex-direction: column;
-    font-weight: bolder;
-    width: 34%;
-  }
-
-  .infoList > div {
-    text-align: left;
-    color: #b3b3b3;
-    padding-block: 1rem;
-  }
-
-  .infoList > div:nth-child(1) {
-    text-align: left;
-    color: #b3b3b3;
-    padding-block: 1rem;
-  }
-
-  .infoList > hr {
-    width: 100%;
-    background-color: aqua;
-    height: 0.0102rem;
-  }
-
-  .home-1,
-  .home-2 {
-    z-index: -1;
-  }
-
-  /* Small screens */
-  @media only screen and (max-width: 640px) {
-    .indexNavBar > div > img {
-      width: 10rem;
+  @keyframes menuFade {
+    from {
+      opacity: 0;
     }
-
-    .infoList {
-      display: flex;
-      flex-direction: column;
-      font-weight: bolder;
-      width: 85%;
-    }
-
-    .infoList > div {
-      text-align: center;
-      color: #b3b3b3;
-      padding: 0;
-    }
-
-    .infoList > div:nth-child(1) {
-      text-align: center;
-      color: #b3b3b3;
-    }
-
-    .infoList > hr {
-      width: 100%;
-      background-color: aqua;
-      height: 0.0102rem;
-    }
-
-    .menuList > a {
-      display: none;
-    }
-
-    .menuList {
-      margin-top: 1.1rem;
-    }
-
-    .home-1 {
-      background-image: url("../home-mobile-1.jpeg");
-    }
-
-    .home-2 {
-      background-image: url("../home-2.jpeg");
-      background-position-x: 25%;
-      background-position-y: 35%;
-      background-size: 200% 100%;
+    to {
+      opacity: 1;
     }
   }
 
-  /* Large screens */
-  @media only screen and (min-width: 640px) {
-    .home-1 {
-      background-image: url("../home-1.jpeg");
-      background-size: 110% 150%;
-    }
-
-    .home-2 {
-      background-image: url("../home-2.jpeg");
-      background-position-x: 25%;
-      background-position-y: 45%;
-      background-size: 110% 150%;
+  @media (prefers-reduced-motion: reduce) {
+    .mobileMenu[open] {
+      animation: none;
     }
   }
 </style>
