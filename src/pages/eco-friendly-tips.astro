@@ -26,18 +26,19 @@ const title = numberOfTips();
 
       <div class="tipsContainer">
         {
-          ecofriendlytips.map((ecotip) => (
+          ecofriendlytips.map((ecotip, index) => (
             <Ecofriendlytips
               tip={ecotip.tip}
               hashtags={ecotip.hashtags}
               tipNumber={ecotip.tipNumber}
               id={ecotip.id}
+              eager={index === 0}
             />
           ))
         }
       </div>
     </article>
-    <button id="back-to-top-btn">
+    <button id="back-to-top-btn" type="button" aria-label="Back to top">
       <svg
         fill="#000000"
         width="50px"
@@ -111,28 +112,15 @@ const title = numberOfTips();
 </style>
 
 <script>
-  var backtotopbtn = document.getElementById("back-to-top-btn");
-  window.onscroll = function () {
-    if (
-      document.body.scrollTop > 20 ||
-      document.documentElement.scrollTop > 20
-    ) {
-      if (backtotopbtn != null) {
-        backtotopbtn.style.display = "block";
-      }
-    } else {
-      if (backtotopbtn != null) {
-        backtotopbtn.style.display = "none";
-      }
-    }
-  };
+  const backToTop = document.getElementById("back-to-top-btn");
 
-  if (backtotopbtn != null) {
-    backtotopbtn.addEventListener("click", function () {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
+  if (backToTop) {
+    const toggle = () => {
+      backToTop.style.display = window.scrollY > 20 ? "block" : "none";
+    };
+    window.addEventListener("scroll", toggle, { passive: true });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 </script>

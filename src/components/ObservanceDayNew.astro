@@ -6,12 +6,11 @@ interface Props {
   date: string;
   day: string;
   description: string;
-  links?: {
-      label: string;
-      value: string;
-    }[];
+  /** Load the poster straight away. Use for the first card, which is in view on load. */
+  eager?: boolean;
 }
-const { date, day, description } = Astro.props;
+
+const { date, day, description, eager = false } = Astro.props;
 const poster = getPoster(day);
 const href = `/observance-days/${getObservanceDayId({ date, day, description })}`;
 ---
@@ -30,8 +29,11 @@ const href = `/observance-days/${getObservanceDayId({ date, day, description })}
         class="w-full"
         src={poster.src}
         alt={day}
-        width="28"
-        height="28"
+        width={poster.width}
+        height={poster.height}
+        loading={eager ? "eager" : "lazy"}
+        fetchpriority={eager ? "high" : undefined}
+        decoding="async"
       />
       <div class="px-6 py-4">
         <div class="font-bold text-xl mb-2">{day}</div>

@@ -11,11 +11,12 @@ const { days } = Astro.props;
 
 <div class="observanceDaysGrid">
   {
-    days.map((observanceDay) => (
+    days.map((observanceDay, index) => (
       <ObservanceDayNew
         date={observanceDay.date}
         day={observanceDay.day}
         description={observanceDay.description}
+        eager={index === 0}
       />
     ))
   }

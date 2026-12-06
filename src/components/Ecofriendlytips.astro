@@ -4,9 +4,11 @@ interface Props {
   tip: string;
   hashtags: string[];
   id: string;
+  /** Load the image straight away. Use for the first card, which is in view on load. */
+  eager?: boolean;
 }
 
-const { tipNumber, tip, id, hashtags = [] } = Astro.props;
+const { tipNumber, tip, id, hashtags = [], eager = false } = Astro.props;
 const newHashtags = [...hashtags, "ecofriendlytips", "kroenger"];
 
 const getShuffledArr = (arr: string[]) => {
@@ -23,13 +25,21 @@ function onlyUnique(value: any, index: any, self: any) {
   return self.indexOf(value) === index;
 }
 const uniqueHashtags = newRandomHashtags.filter(onlyUnique);
+const imageSrc = `/tips/${id}.webp`;
 ---
 
 <div class="tipsCard">
   <article>
     <div class="image">
-      <a href={`../tips/${id}.webp`} target="_blank" rel="noopener noreferrer">
-        <img src={`../tips/${id}.webp`} alt={`${tip}`} />
+      <a href={imageSrc} target="_blank" rel="noopener noreferrer">
+        <img
+          src={imageSrc}
+          alt={`${tip}`}
+          width="1080"
+          height="1080"
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
       </a>
     </div>
     <h3 class="tipNumber">Eco friendly tip #{tipNumber}</h3>

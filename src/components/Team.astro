@@ -10,7 +10,14 @@ const { image, name, position } = Astro.props;
 
 <div>
   <div class="image">
-    <img src={`../${image}`} width="250rem" height="250rem" alt={name}/>
+    <img
+      src={`/${image}`}
+      width="250"
+      height="250"
+      alt={name}
+      loading="lazy"
+      decoding="async"
+    />
   </div>
   <div class="name">
     {name},
