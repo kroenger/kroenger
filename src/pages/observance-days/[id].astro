@@ -160,11 +160,10 @@ const structuredData = {
         </div>
       </div>
       <div class="flex justify-end mt-12">
-          <a href={`../../observance-days/${nextItem[0]?.dayId}`}>
-              <button
-                type="button"
-                class="text-secondary bg-primary hover:bg-secondary hover:text-primary font-bold p-4 rounded-2xl text-xl flex items-center gap-2"
-                >
+          <a
+            href={`/observance-days/${nextItem[0]?.dayId}`}
+            class="text-secondary bg-primary hover:bg-secondary hover:text-primary font-bold p-4 rounded-2xl text-xl flex items-center gap-2"
+          >
                 <span>{nextItem[0]?.day}</span>
                 <svg class="w-8 h-8" viewBox="0 -6.5 38 38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                     xmlns:xlink="http://www.w3.org/1999/xlink" fill="currentColor" stroke="currentColor">
@@ -179,8 +178,7 @@ const structuredData = {
                           </g>
                       </g>
                 </svg>
-                </button>
-            </a>
+          </a>
         </div>
     </article>
 
